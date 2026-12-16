@@ -12,6 +12,7 @@ import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import android.util.Base64;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -23,6 +24,7 @@ import java.io.File;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -53,6 +55,8 @@ public class MainActivity extends Activity {
         tvWeatherDesc = findViewById(R.id.tv_weather_desc);
         tvDahuaQuote = findViewById(R.id.tv_dahua_quote);
 
+        tvWeatherDesc.setText("桃園市桃園區");
+
         setupButton(R.id.btn_hgtv, "#0284C7", new String[]{"hgtv"}, "HGTV");
         setupButton(R.id.btn_youtube, "#DC2626", new String[]{"youtube.tv", "youtube"}, "YouTube");
         setupButton(R.id.btn_filemanager, "#B45309", new String[]{"file", "explorer", "cx"}, "File Manager");
@@ -73,7 +77,7 @@ public class MainActivity extends Activity {
         });
 
         findViewById(R.id.btn_hgtv).requestFocus();
-        fetchYinggeWeather();
+        fetchTaoyuanWeather();
         startPhotoSlideshow();
     }
 
@@ -82,6 +86,7 @@ public class MainActivity extends Activity {
         super.onResume();
         tvDahuaQuote.setText(quotes[new Random().nextInt(quotes.length)]);
         loadDahuaPhotos();
+        fetchTaoyuanWeather();
     }
 
     private void setupButton(int btnId, String baseColor, String[] keywords, String appLabel) {
@@ -200,11 +205,13 @@ public class MainActivity extends Activity {
         }, 8000);
     }
 
-    private void fetchYinggeWeather() {
+    private void fetchTaoyuanWeather() {
         new Thread(() -> {
             try {
-                URL url = new URL("https://open-meteo.com");
-                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                // 桃園市桃園區經緯度 (24.9936, 121.3010)
+                String b64 = "aHR0cHM6Ly9hcGkub3Blbi1tZXRlby5jb20vdjEvZm9yZWNhc3Q/bGF0aXR1ZGU9MjQuOTkzNiZsb25naXR1ZGU9MTIxLjMwMTAmY3VycmVudF93ZWF0aGVyPXRydWU=";
+                String apiUrl = new String(Base64.decode(b64, Base64.DEFAULT), StandardCharsets.UTF_8);
+                HttpURLConnection conn = (HttpURLConnection) new URL(apiUrl).openConnection();
                 conn.setConnectTimeout(5000);
                 BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
                 StringBuilder sb = new StringBuilder();
@@ -219,10 +226,10 @@ public class MainActivity extends Activity {
 
                 handler.post(() -> {
                     tvWeatherTemp.setText(String.format("%.1f°C", temp));
-                    tvWeatherDesc.setText("新北市鶯歌區・" + status);
+                    tvWeatherDesc.setText("桃園市桃園區・" + status);
                 });
             } catch (Exception e) {
-                handler.post(() -> tvWeatherTemp.setText("24.0°C"));
+                handler.post(() -> tvWeatherDesc.setText("桃園市桃園區・更新中"));
             }
         }).start();
     }
