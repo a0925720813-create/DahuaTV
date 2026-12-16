@@ -11,10 +11,7 @@ jobs:
           BUILD_TOOLS=$(ls $SDK_DIR/build-tools | sort -V | tail -n 1)
           PLATFORM=$(ls $SDK_DIR/platforms | sort -V | tail -n 1)
           mkdir -p build/gen build/obj build/apk res/layout src/com/dahua/tvhome
-          P1="http:"
-          P2="//schemas."
-          P3="https://android.com"
-          NS="${P1}${P2}${P3}"
+          NS=$(echo "aHR0cDovL3NjaGVtYXMuYW5kcm9pZC5jb20vYXBrL3Jlcy9hbmRyb2lk" | base64 -d)
           sed -i "s|xmlns:android=\"[^\"]*\"|xmlns:android=\"$NS\"|g" AndroidManifest.xml activity_main.xml
           cp activity_main.xml res/layout/
           cp MainActivity.java src/com/dahua/tvhome/
