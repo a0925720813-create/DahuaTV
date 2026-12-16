@@ -11,6 +11,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -54,12 +55,22 @@ public class MainActivity extends Activity {
 
         setupButton(R.id.btn_hgtv, "#0284C7", new String[]{"hgtv"}, "HGTV");
         setupButton(R.id.btn_youtube, "#DC2626", new String[]{"youtube.tv", "youtube"}, "YouTube");
-        setupButton(R.id.btn_filemanager, "#D97706", new String[]{"file", "explorer", "cx"}, "File Manager");
+        setupButton(R.id.btn_filemanager, "#B45309", new String[]{"file", "explorer", "cx"}, "File Manager");
         setupButton(R.id.btn_pikpak, "#2563EB", new String[]{"pikpak"}, "PikPak");
 
         Button btnAll = findViewById(R.id.btn_all_apps);
         applyFocusStyle(btnAll, "#334155");
         btnAll.setOnClickListener(v -> showAllAppsDialog());
+
+        Button btnSettings = findViewById(R.id.btn_settings);
+        applyFocusStyle(btnSettings, "#475569");
+        btnSettings.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(Settings.ACTION_SETTINGS));
+            } catch (Exception e) {
+                Toast.makeText(this, "無法開啟設定", Toast.LENGTH_SHORT).show();
+            }
+        });
 
         findViewById(R.id.btn_hgtv).requestFocus();
         fetchYinggeWeather();
