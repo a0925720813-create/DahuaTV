@@ -7,11 +7,18 @@
     <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="33" />
 
     <queries>
+        <package android:name="com.hgtv.star" />
         <package android:name="com.google.android.youtube.tv" />
         <package android:name="com.google.android.youtube" />
         <package android:name="com.google.android.youtube.tvmusic" />
+        <package android:name="com.netflix.ninja" />
+        <package android:name="com.disney.disneyplus" />
+        <package android:name="com.taiwanmobile.myVideotv" />
+        <package android:name="hami.androidtv" />
+        <package android:name="com.amazon.amazonvideo.livingroom" />
     </queries>
 
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
