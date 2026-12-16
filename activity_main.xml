@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://android.com"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F1419"
+    android:padding="36dp">
+
+    <LinearLayout
+        android:id="@+id/left_panel"
+        android:layout_width="380dp"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:orientation="vertical">
+
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="HH:mm"
+            android:format24Hour="HH:mm"
+            android:textColor="#FFFFFF"
+            android:textSize="76sp"
+            android:textStyle="bold" />
+
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-6dp"
+            android:format12Hour="MM月dd日 EEEE"
+            android:format24Hour="MM月dd日 EEEE"
+            android:textColor="#94A3B8"
+            android:textSize="20sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="#1E293B"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/tv_weather_temp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="載入天氣中..."
+                android:textColor="#38BDF8"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_weather_desc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="新北市鶯歌區"
+                android:textColor="#CBD5E1"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_dahua_quote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#261D15"
+            android:padding="16dp"
+            android:text="🐾 大花：罐罐準備好了嗎？今天要看什麼？"
+            android:textColor="#FBBF24"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/right_photo_frame"
+        android:layout_width="match_parent"
+        android:layout_height="340dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_marginStart="32dp"
+        android:layout_toEndOf="@id/left_panel"
+        android:background="#1E293B"
+        android:padding="8dp">
+
+        <ImageView
+            android:id="@+id/iv_dahua_photo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:background="#0B0F14" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="14dp"
+            android:background="#CC000000"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp"
+            android:text="🐾 大花值班中"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/bottom_dock"
+        android:layout_width="match_parent"
+        android:layout_height="110dp"
+        android:layout_alignParentBottom="true"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_hgtv"
+            android:layout_width="0dp"
+            android:layout_height="84dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="14dp"
+            android:text="📺 HGTV"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="#0284C7"
+            android:focusable="true" />
+
+        <Button
+            android:id="@+id/btn_youtube"
+            android:layout_width="0dp"
+            android:layout_height="84dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="14dp"
+            :text="▶️ YouTube"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="#DC2626"
+            android:focusable="true" />
+
+        <Button
+            android:id="@+id/btn_filemanager"
+            android:layout_width="0dp"
+            android:layout_height="84dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="14dp"
+            android:text="📁 檔案管理"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="#D97706"
+            android:focusable="true" />
+
+        <Button
+            android:id="@+id/btn_pikpak"
+            android:layout_width="0dp"
+            android:layout_height="84dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="14dp"
+            android:text="☁️ PikPak"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="#2563EB"
+            android:focusable="true" />
+
+        <Button
+            android:id="@+id/btn_all_apps"
+            android:layout_width="0dp"
+            android:layout_height="84dp"
+            android:layout_weight="0.85"
+            android:text="⊞ 全部程式"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#E2E8F0"
+            android:background="#334155"
+            android:focusable="true" />
+    </LinearLayout>
+
+</RelativeLayout>
