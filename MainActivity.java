@@ -1,5 +1,6 @@
 package com.dahua.tvhome;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -7,6 +8,7 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
@@ -32,6 +34,8 @@ import java.util.Random;
 
 public class MainActivity extends Activity {
 
+    private static final int SLIDE_INTERVAL_MS = 8000;
+
     private ImageView ivDahuaPhoto;
     private TextView tvWeatherTemp, tvWeatherDesc, tvDahuaQuote;
     private List<File> photoFiles = new ArrayList<>();
@@ -40,9 +44,11 @@ public class MainActivity extends Activity {
 
     private final String[] quotes = {
         "🐾 大花：罐罐準備好了嗎？今天要追哪一部？",
+        "🐾 小花：我也來陪看電視囉，記得摸摸我！",
         "🐾 大花：本喵正在巡視螢幕，請安心觀看。",
+        "🐾 小花：沙發最舒服的位置先被我佔走啦～",
         "🐾 大花：看電視記得配點零食（分我一口）。",
-        "🐾 大花：系統已就緒，隨時可以出發！"
+        "🐾 小花：今天天氣不錯，一起窩在客廳吧！"
     };
 
     @Override
@@ -77,8 +83,29 @@ public class MainActivity extends Activity {
         });
 
         findViewById(R.id.btn_hgtv).requestFocus();
+        checkPhotoPermission();
         fetchTaoyuanWeather();
         startPhotoSlideshow();
+    }
+
+    private void checkPhotoPermission() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (checkSelfPermission(Manifest.permission.READ_MEDIA_IMAGES) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.READ_MEDIA_IMAGES}, 101);
+            }
+        } else if (Build.VERSION.SDK_INT >= 23) {
+            if (checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, 101);
+            }
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == 101 && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            loadDahuaPhotos();
+        }
     }
 
     @Override
@@ -215,30 +242,28 @@ public class MainActivity extends Activity {
 
     private void showNextPhoto() {
         if (photoFiles.isEmpty()) return;
-        if (currentPhotoIndex >= photoFiles.size()) currentPhotoIndex = 0;
-        ivDahuaPhoto.setImageBitmap(BitmapFactory.decodeFile(photoFiles.get(currentPhotoIndex).getAbsolutePath()));
-        currentPhotoIndex++;
-    }
-
-    private void startPhotoSlideshow() {
-        handler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                showNextPhoto();
-                handler.postDelayed(this, 8000);
-            }
-        }, 8000);
-    }
-
-    private void fetchTaoyuanWeather() {
-        new Thread(() -> {
-            try {
-                // 桃園市桃園區經緯度 (24.9936, 121.3010)
-                String b64 = "aHR0cHM6Ly9hcGkub3Blbi1tZXRlby5jb20vdjEvZm9yZWNhc3Q/bGF0aXR1ZGU9MjQuOTkzNiZsb25naXR1ZGU9MTIxLjMwMTAmY3VycmVudF93ZWF0aGVyPXRydWU=";
-                String apiUrl = new String(Base64.decode(b64, Base64.DEFAULT), StandardCharsets.UTF_8);
-                HttpURLConnection conn = (HttpURLConnection) new URL(apiUrl).openConnection();
-                conn.setConnectTimeout(5000);
-                BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+if (currentPhotoIndex >= photoFiles.size()) currentPhotoIndex = 0;
+ivDahuaPhoto.setImageBitmap(BitmapFactory.decodeFile(photoFiles.get(currentPhotoIndex).getAbsolutePath()));
+currentPhotoIndex++;
+}
+private void startPhotoSlideshow() {
+handler.postDelayed(new Runnable() {
+@Override
+public void run() {
+showNextPhoto();
+handler.postDelayed(this, SLIDE_INTERVAL_MS);
+}
+}, SLIDE_INTERVAL_MS);
+}
+private void fetchTaoyuanWeather() {
+new Thread(() -> {
+try {
+// 桃園市桃園區經緯度 (24.9936, 121.3010)
+String b64 = "aHR0cHM6Ly9hcGkub3Blbi1tZXRlby5jb20vdjEvZm9yZWNhc3Q/bGF0aXR1ZGU9MjQuOTkzNiZsb25naXR1ZGU9MTIxLjMwMTAmY3VycmVudF93ZWF0aGVyPXRydWU=";
+String apiUrl = new String(Base64.decode(b64, Base64.DEFAULT), StandardCharsets.UTF_8);
+HttpURLConnection conn = (HttpURLConnection) new URL(apiUrl).openConnection();
+conn.setConnectTimeout(5000);
+BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
 StringBuilder sb = new StringBuilder();
 String line;
 while ((line = reader.readLine()) != null) sb.append(line);
