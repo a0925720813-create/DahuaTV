@@ -14,11 +14,18 @@ jobs:
           NS=$(echo "aHR0cDovL3NjaGVtYXMuYW5kcm9pZC5jb20vYXBrL3Jlcy9hbmRyb2lk" | base64 -d)
           sed -i "s|xmlns:android=\"[^\"]*\"|xmlns:android=\"$NS\"|g" AndroidManifest.xml activity_main.xml
           cp activity_main.xml res/layout/
-          pip install pillow -q
+                    pip install pillow -q
           python3 -c '
           from PIL import Image
           for name in ["dahua.png", "xiaohua.png"]:
-              Image.open(name).convert("RGBA").save("res/drawable/" + name, "PNG")
+              im = Image.open(name).convert("RGBA")
+              bbox = im.getbbox()
+              if bbox:
+                  im = im.crop(bbox)
+              im.thumbnail((320, 320))
+              im.save("res/drawable/" + name, "PNG")
+          '
+
           '
           cp MainActivity.java src/com/dahua/tvhome/
           $SDK_DIR/build-tools/$BUILD_TOOLS/aapt package -f -m -J build/gen -M AndroidManifest.xml -S res -I $SDK_DIR/platforms/$PLATFORM/android.jar
