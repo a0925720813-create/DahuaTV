@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://android.com"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#0F1419"
@@ -187,5 +189,28 @@
             android:background="#475569"
             android:focusable="true" />
     </LinearLayout>
+    <ImageView
+        android:id="@+id/iv_cat_dahua"
+        android:layout_width="115dp"
+        android:layout_height="115dp"
+        android:layout_above="@id/bottom_dock"
+        android:layout_alignParentStart="true"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="-20dp"
+        android:elevation="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/dahua" />
+
+    <ImageView
+        android:id="@+id/iv_cat_xiaohua"
+        android:layout_width="115dp"
+        android:layout_height="115dp"
+        android:layout_above="@id/bottom_dock"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="-20dp"
+        android:elevation="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/xiaohua" />
 
 </RelativeLayout>
