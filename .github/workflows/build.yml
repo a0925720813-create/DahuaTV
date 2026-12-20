@@ -7,6 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build APK
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq faketime
           SDK_DIR=/usr/local/lib/android/sdk
           BUILD_TOOLS=$(ls $SDK_DIR/build-tools | sort -V | tail -n 1)
           PLATFORM=$(ls $SDK_DIR/platforms | sort -V | tail -n 1)
@@ -15,14 +16,13 @@ jobs:
           sed -i "s|xmlns:android=\"[^\"]*\"|xmlns:android=\"$NS\"|g" AndroidManifest.xml activity_main.xml
           cp activity_main.xml res/layout/
           pip install pillow -q
-                    python3 -c 'from PIL import Image; [(im := Image.open(n).convert("RGBA"), im.putdata([(255,255,255,0) if r>253 and g>253 and b>253 else (r,g,b,a) for r,g,b,a in im.getdata()]), im := im.crop(im.getbbox()) if im.getbbox() else im, im.thumbnail((320,320)), im.save("res/drawable/"+n, "PNG")) for n in ["dahua.png","xiaohua.png"]]'
-
+          python3 -c 'from PIL import Image; [(im := Image.open(n).convert("RGBA"), im.putdata([(255,255,255,0) if r>253 and g>253 and b>253 else (r,g,b,a) for r,g,b,a in im.getdata()]), im := im.crop(im.getbbox()) if im.getbbox() else im, im.thumbnail((320,320)), im.save("res/drawable/"+n, "PNG")) for n in ["dahua.png","xiaohua.png"]]'
           cp MainActivity.java src/com/dahua/tvhome/
           $SDK_DIR/build-tools/$BUILD_TOOLS/aapt package -f -m -J build/gen -M AndroidManifest.xml -S res -I $SDK_DIR/platforms/$PLATFORM/android.jar
           javac -source 1.8 -target 1.8 -d build/obj -classpath $SDK_DIR/platforms/$PLATFORM/android.jar build/gen/com/dahua/tvhome/R.java src/com/dahua/tvhome/MainActivity.java
           $SDK_DIR/build-tools/$BUILD_TOOLS/d8 --output build/apk build/obj/com/dahua/tvhome/*.class
           $SDK_DIR/build-tools/$BUILD_TOOLS/aapt package -f -M AndroidManifest.xml -S res -I $SDK_DIR/platforms/$PLATFORM/android.jar -F build/unsigned.apk build/apk
-          keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          faketime '2026-01-01 00:00:00' keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=DahuaTV,O=Dahua,C=TW"
           $SDK_DIR/build-tools/$BUILD_TOOLS/apksigner sign --ks debug.keystore --ks-pass pass:android --out DahuaHome.apk build/unsigned.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
