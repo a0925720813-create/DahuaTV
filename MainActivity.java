@@ -101,6 +101,14 @@ public class MainActivity extends Activity {
                 v.setBackgroundColor(Color.parseColor("#F59E0B"));
                 ((Button) v).setTextColor(Color.BLACK);
                 v.animate().scaleX(1.07f).scaleY(1.07f).setDuration(120).start();
+
+                android.view.View catDahua = findViewById(R.id.iv_cat_dahua);
+                if (catDahua != null) {
+                    v.post(() -> {
+                        float targetX = v.getX() + (v.getWidth() - catDahua.getWidth()) / 2f;
+                        catDahua.animate().x(targetX).setDuration(180).start();
+                    });
+                }
             } else {
                 v.setBackgroundColor(Color.parseColor(normalHex));
                 ((Button) v).setTextColor(Color.WHITE);
@@ -183,6 +191,23 @@ public class MainActivity extends Activity {
                 }
             }
         }
+        if (photoFiles.isEmpty()) {
+            try (android.database.Cursor cursor = getContentResolver().query(
+                    android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+                    new String[]{android.provider.MediaStore.Images.Media.DATA},
+                    null, null, null)) {
+                if (cursor != null) {
+                    int col = cursor.getColumnIndexOrThrow(android.provider.MediaStore.Images.Media.DATA);
+                    while (cursor.moveToNext()) {
+                        String path = cursor.getString(col);
+                        if (path != null) {
+                            File f = new File(path);
+                            if (f.exists()) photoFiles.add(f);
+                        }
+                    }
+                }
+            } catch (Exception ignored) {}
+        }
         if (!photoFiles.isEmpty()) {
             showNextPhoto();
         }
@@ -214,23 +239,21 @@ public class MainActivity extends Activity {
                 HttpURLConnection conn = (HttpURLConnection) new URL(apiUrl).openConnection();
                 conn.setConnectTimeout(5000);
                 BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
-                StringBuilder sb = new StringBuilder();
-                String line;
-                while ((line = reader.readLine()) != null) sb.append(line);
-                reader.close();
-
-                JSONObject current = new JSONObject(sb.toString()).getJSONObject("current_weather");
-                double temp = current.getDouble("temperature");
-                int code = current.getInt("weathercode");
-                String status = (code == 0) ? "晴朗無雲" : (code <= 3) ? "多雲時晴" : (code >= 51) ? "有雨記得帶傘" : "陰天舒適";
-
-                handler.post(() -> {
-                    tvWeatherTemp.setText(String.format("%.1f°C", temp));
-                    tvWeatherDesc.setText("桃園市桃園區・" + status);
-                });
-            } catch (Exception e) {
-                handler.post(() -> tvWeatherDesc.setText("桃園市桃園區・更新中"));
-            }
-        }).start();
-    }
+StringBuilder sb = new StringBuilder();
+String line;
+while ((line = reader.readLine()) != null) sb.append(line);
+reader.close();
+JSONObject current = new JSONObject(sb.toString()).getJSONObject("current_weather");
+double temp = current.getDouble("temperature");
+int code = current.getInt("weathercode");
+String status = (code == 0) ? "晴朗無雲" : (code <= 3) ? "多雲時晴" : (code >= 51) ? "有雨記得帶傘" : "陰天舒適";
+handler.post(() -> {
+tvWeatherTemp.setText(String.format("%.1f°C", temp));
+tvWeatherDesc.setText("桃園市桃園區・" + status);
+});
+} catch (Exception e) {
+handler.post(() -> tvWeatherDesc.setText("桃園市桃園區・更新中"));
+}
+}).start();
+}
 }
