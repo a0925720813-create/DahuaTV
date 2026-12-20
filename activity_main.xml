@@ -189,28 +189,31 @@
             android:background="#475569"
             android:focusable="true" />
     </LinearLayout>
-    <ImageView
+       <ImageView
         android:id="@+id/iv_cat_dahua"
-        android:layout_width="115dp"
-        android:layout_height="115dp"
+        android:layout_width="160dp"
+        android:layout_height="110dp"
         android:layout_above="@id/bottom_dock"
         android:layout_alignParentStart="true"
-        android:layout_marginStart="24dp"
-        android:layout_marginBottom="-20dp"
-        android:elevation="10dp"
-        android:scaleType="fitCenter"
+        android:layout_marginStart="20dp"
+        android:layout_marginBottom="-16dp"
+        android:elevation="20dp"
+        android:translationZ="20dp"
+        android:scaleType="fitBottom"
         android:src="@drawable/dahua" />
 
     <ImageView
         android:id="@+id/iv_cat_xiaohua"
-        android:layout_width="115dp"
-        android:layout_height="115dp"
+        android:layout_width="130dp"
+        android:layout_height="130dp"
         android:layout_above="@id/bottom_dock"
         android:layout_alignParentEnd="true"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="-20dp"
-        android:elevation="10dp"
-        android:scaleType="fitCenter"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="-22dp"
+        android:elevation="20dp"
+        android:translationZ="20dp"
+        android:scaleType="fitBottom"
         android:src="@drawable/xiaohua" />
+
 
 </RelativeLayout>
